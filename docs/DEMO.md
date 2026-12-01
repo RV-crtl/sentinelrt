@@ -16,3 +16,6 @@ If the fresh demo yields different timing, describe the new run accurately; the 
 
 ## Silent recording option
 Capture the VM terminal region only with Windows Snipping Tool video recording (Win+Shift+R). In a fresh directory execute `uname -a` and `sh run_workbench_target.sh` with the existing verified files. Keep the actual output visible. Use the supplied Workbench walkthrough and insert 20–30 seconds of genuine target footage, removing unrelated UI and personal information. English text captions carry the explanation; no microphone or webcam needed. Export MP4 under 180 seconds and publish it as Public on YouTube. Do not represent archived evidence as a live target execution.
+
+## Prepared 97-second walkthrough
+The offline walkthrough uses actual browser captures from the working Workbench and labels archived QNX evidence as recorded host replay. Insert the entrant's 20–30 second native VM terminal recording at 00:30 (after plan export and before audit replay). No audio track is needed. Keep all clips inside the three-minute limit. The walkthrough alone is not a live VM recording. A 97-second walkthrough plus 25 seconds of native footage yields an approximately 2:02 demo. Upload the resulting MP4 publicly on YouTube.
