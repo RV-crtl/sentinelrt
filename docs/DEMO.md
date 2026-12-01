@@ -1,11 +1,15 @@
-> Historical v0.1.1 draft: use `START_NATIVE_V04.md` for the current paired load experiment and `START_NATIVE_V02.md` / `START_NATIVE_V03.md` for the actual v0.2 / v0.3 engines. The v0.1.1 source is in `baseline/sentinel-v011.c`.
+# SentinelRT — 2:40 demonstration recording script
 
-# Demo recording plan (target 2 min 40 s)
-Record only after the native target run passes. Use actual captured results, no synthetic footage presented as target execution. No third-party music or unauthorised logos.
+Record your own actual QNX VM and browser. Crop unrelated windows and personal details; use your own narration and no unauthorised media, logos or music. The project is not QNX-endorsed. Do not simulate footage of a successful run. Record clips and edit to under 3 minutes.
 
-00:00–00:20 — Problem: a stalled or corrupted service can leave callers waiting or cause stale commands. Show the SentinelRT architecture in the README/source.
-00:20–00:45 — Show QNX 8.0 VM terminal, `uname -a`, native binary and the actual `--trials 10` run. Point to native message passing and TimerTimeout code.
-00:45–01:20 — Open the generated QNX trace report. Show normal, stall, crash and invalid response outcomes; explain measured IPC latency versus the configured deadline. Avoid WCET claims.
-01:20–01:50 — Show restart, early ARM rejected, healthy streak, deliberate re-arm, restart storm lockout. Clarify output is simulated.
-01:50–02:15 — Show independent auditor rejecting a deliberately altered copy, and public build/run instructions.
-02:15–02:40 — Explain use by QNX developers, limitations and tutorial link. Include author and disclose AI assistance. End with real native verification counts.
+| Time | Show | Narration |
+|---|---|---|
+| 0:00–0:20 | Workbench, sensor/controller graph | A service may reply late, crash, or produce an invalid value. A developer needs to know whether that failure propagates, whether recovery is correct, and whether the recovery is fast enough. SentinelRT is a reliability engineering workbench for QNX 8.0. |
+| 0:20–0:45 | Scenario designer, four-run demo, export | Here I design a clean run, a seeded application defect, and two recovery policies for a stalled and crashed sensor. The exported plan executes directly on our QNX test target. |
+| 0:45–1:15 | QNX terminal `uname -a`, actual `sh run_workbench_target.sh` in a fresh directory, 32 records each | This is QNX 8.0, running native message passing between separate services. TimerTimeout bounds the send and reply wait. The supervisor validates the response and inhibits logical output before recovery. |
+| 1:15–1:40 | Windows audit output, import actual bundle, select defect / Tick 4 | An independent Python oracle replays the recovery state and checks the returned binaries and plan. Here a deliberately defective controller returns an invalid value even though no IPC fault was requested. The command permission is inhibited. |
+| 1:40–2:05 | Native v0.7 final demo, 0 and 4 workers, timing REVIEW | Correct recovery is not the same as adequate timing. In our measured VM, four load workers pushed the lifecycle interval from a maximum of 4.041 milliseconds to 153.054. The policy passes, while the provisional 150 millisecond timing limit does not. |
+| 2:05–2:25 | Export single-run reproduction, open source and codelab | A developer can export exactly the failure sequence, rerun it, and integrate their own C callback. The repository documents native QNX builds and independent checks. |
+| 2:25–2:40 | Final title and project URL | Across development we recorded 2,464 native QNX scenario runs. SentinelRT makes observed reliability failures reproducible and separates recovery correctness from timing acceptance. It is an experimental developer tool, not safety-certified control software. |
+
+If the fresh demo yields different timing, describe the new run accurately; the archived 153.054 ms result can be shown separately as recorded evidence. Public YouTube visibility is mandatory. Use your actual video URL on Devpost. See https://qnx.devpost.com/rules .

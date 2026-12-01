@@ -9,6 +9,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 workbench/recheck_public.py
+      - run: python3 workbench/recheck_final.py
+      - run: python3 workbench/test_timing_gate.py
       - run: make integration-host load-host
       - name: Run custom plan on Linux
         run: |

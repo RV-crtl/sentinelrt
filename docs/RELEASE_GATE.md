@@ -1,13 +1,9 @@
-# H09 release gate — v0.4
-- [x] Native QNX 8.0 x86-64 single-service and dependency experiments: 470 runs, 4,280 ticks across v0.1.1–v0.3.
-- [x] Native v0.3 raw evidence independently checked and trace/source hashes matched.
-- [x] Offline interactive studio and generated contract host execution verified.
-- [x] Bounded CPU interference wrapper and 810 Linux graph runs verified.
-- [ ] Native CPU interference wrapper compilation and 0/2/4-worker experiments; retain actual failures.
-- [ ] General service integration, automatic policy exploration and final audit.
-- [ ] Adopt owner-approved open-source licence; public repo must be reproducible.
-- [ ] Final QNX codelab and publicly accessible tutorial URL.
-- [ ] Under-three-minute YouTube demonstration with actual QNX use and no unauthorised media.
-- [ ] Submit Devpost Developer Tooling & Host Tools before 16 Dec 2026 06:00 AEDT; recheck official rules.
+# v1.0 release candidate gate
 
-https://qnx.devpost.com/rules
+- Native runtime frozen at the verified integration/load revisions; eight-run v0.7 workflow audit passes, 64 records, 2/2 seeded defects, 3/3 native binary comparisons and original plan comparison.
+- Timing REVIEW: loaded run 3 (zero-based), tick 7 (zero-based) observed lifecycle 153.054 ms against provisional 150 ms limit. No claims of guaranteed timing; runtime remains frozen.
+- Public replay rechecks selected v0.6/v0.7 traces; local archive preserves returned native binaries and full evidence. No signed attestation.
+- Licence not yet approved. Owner must choose an eligible open-source licence and ensure redistribution rights; top-level detectable LICENSE is mandatory.
+- Codelab prepared; video recording, public upload, licence, and Devpost submission remain manual gates.
+- Category: Developer Tooling & Host Tools. Also provide the codelab URL for the optional tutorial bonus; native message passing is the QNX-specific technology contribution.
+- Submission closes 15 Dec 2026 2 pm EST / 16 Dec 2026 6 am AEDT. Public judging/voting 15–29 Jan 2027 US Eastern; expected results 4 Feb 2027 US Eastern (5 Feb AEDT). Official rules: https://qnx.devpost.com/rules .
