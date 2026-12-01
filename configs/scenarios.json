@@ -1,0 +1,294 @@
+{
+  "seed": 60217,
+  "pairs": 24,
+  "mapping": [
+    {
+      "run": 0,
+      "pair": 3,
+      "budget": 1,
+      "defect": 0
+    },
+    {
+      "run": 1,
+      "pair": 16,
+      "budget": 2,
+      "defect": 0
+    },
+    {
+      "run": 2,
+      "pair": 19,
+      "budget": 2,
+      "defect": 0
+    },
+    {
+      "run": 3,
+      "pair": 2,
+      "budget": 2,
+      "defect": 0
+    },
+    {
+      "run": 4,
+      "pair": 2,
+      "budget": 1,
+      "defect": 0
+    },
+    {
+      "run": 5,
+      "pair": 15,
+      "budget": 1,
+      "defect": 0
+    },
+    {
+      "run": 6,
+      "pair": 3,
+      "budget": 2,
+      "defect": 0
+    },
+    {
+      "run": 7,
+      "pair": 18,
+      "budget": 2,
+      "defect": 0
+    },
+    {
+      "run": 8,
+      "pair": 4,
+      "budget": 2,
+      "defect": 0
+    },
+    {
+      "run": 9,
+      "pair": 13,
+      "budget": 2,
+      "defect": 0
+    },
+    {
+      "run": 10,
+      "pair": 0,
+      "budget": 2,
+      "defect": 0
+    },
+    {
+      "run": 11,
+      "pair": 5,
+      "budget": 2,
+      "defect": 0
+    },
+    {
+      "run": 12,
+      "pair": 14,
+      "budget": 2,
+      "defect": 0
+    },
+    {
+      "run": 13,
+      "pair": 5,
+      "budget": 1,
+      "defect": 0
+    },
+    {
+      "run": 14,
+      "pair": 13,
+      "budget": 1,
+      "defect": 0
+    },
+    {
+      "run": 15,
+      "pair": 22,
+      "budget": 1,
+      "defect": 0
+    },
+    {
+      "run": 16,
+      "pair": 21,
+      "budget": 2,
+      "defect": 0
+    },
+    {
+      "run": 17,
+      "pair": 8,
+      "budget": 1,
+      "defect": 0
+    },
+    {
+      "run": 18,
+      "pair": 17,
+      "budget": 1,
+      "defect": 0
+    },
+    {
+      "run": 19,
+      "pair": 20,
+      "budget": 2,
+      "defect": 0
+    },
+    {
+      "run": 20,
+      "pair": 7,
+      "budget": 1,
+      "defect": 0
+    },
+    {
+      "run": 21,
+      "pair": 17,
+      "budget": 2,
+      "defect": 0
+    },
+    {
+      "run": 22,
+      "pair": 11,
+      "budget": 2,
+      "defect": 0
+    },
+    {
+      "run": 23,
+      "pair": 1,
+      "budget": 1,
+      "defect": 1
+    },
+    {
+      "run": 24,
+      "pair": 6,
+      "budget": 2,
+      "defect": 0
+    },
+    {
+      "run": 25,
+      "pair": 6,
+      "budget": 1,
+      "defect": 0
+    },
+    {
+      "run": 26,
+      "pair": 0,
+      "budget": 1,
+      "defect": 0
+    },
+    {
+      "run": 27,
+      "pair": 23,
+      "budget": 1,
+      "defect": 0
+    },
+    {
+      "run": 28,
+      "pair": 9,
+      "budget": 2,
+      "defect": 0
+    },
+    {
+      "run": 29,
+      "pair": 21,
+      "budget": 1,
+      "defect": 0
+    },
+    {
+      "run": 30,
+      "pair": 8,
+      "budget": 2,
+      "defect": 0
+    },
+    {
+      "run": 31,
+      "pair": 22,
+      "budget": 2,
+      "defect": 0
+    },
+    {
+      "run": 32,
+      "pair": 14,
+      "budget": 1,
+      "defect": 0
+    },
+    {
+      "run": 33,
+      "pair": 10,
+      "budget": 1,
+      "defect": 0
+    },
+    {
+      "run": 34,
+      "pair": 20,
+      "budget": 1,
+      "defect": 0
+    },
+    {
+      "run": 35,
+      "pair": 9,
+      "budget": 1,
+      "defect": 0
+    },
+    {
+      "run": 36,
+      "pair": 15,
+      "budget": 2,
+      "defect": 0
+    },
+    {
+      "run": 37,
+      "pair": 18,
+      "budget": 1,
+      "defect": 0
+    },
+    {
+      "run": 38,
+      "pair": 16,
+      "budget": 1,
+      "defect": 0
+    },
+    {
+      "run": 39,
+      "pair": 12,
+      "budget": 2,
+      "defect": 0
+    },
+    {
+      "run": 40,
+      "pair": 19,
+      "budget": 1,
+      "defect": 0
+    },
+    {
+      "run": 41,
+      "pair": 7,
+      "budget": 2,
+      "defect": 0
+    },
+    {
+      "run": 42,
+      "pair": 1,
+      "budget": 2,
+      "defect": 1
+    },
+    {
+      "run": 43,
+      "pair": 23,
+      "budget": 2,
+      "defect": 0
+    },
+    {
+      "run": 44,
+      "pair": 10,
+      "budget": 2,
+      "defect": 0
+    },
+    {
+      "run": 45,
+      "pair": 12,
+      "budget": 1,
+      "defect": 0
+    },
+    {
+      "run": 46,
+      "pair": 11,
+      "budget": 1,
+      "defect": 0
+    },
+    {
+      "run": 47,
+      "pair": 4,
+      "budget": 1,
+      "defect": 0
+    }
+  ]
+}

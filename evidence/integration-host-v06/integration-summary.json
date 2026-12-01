@@ -1,0 +1,193 @@
+{
+  "backend": "posix-socketpair",
+  "plan_sha256": "3eb780bcecb0d96e77a91657e03031c75b374d5c549a29b62cae7196bab7eefc",
+  "levels": {
+    "0": {
+      "audit": {
+        "result": "PASS",
+        "runs": 48,
+        "ticks": 384,
+        "defect_cases": 2,
+        "defect_hits": 2,
+        "defect_evidence": [
+          {
+            "run": 23,
+            "tick": 3,
+            "budget": 1,
+            "controller_fault": "normal",
+            "result": "bad_range"
+          },
+          {
+            "run": 42,
+            "tick": 3,
+            "budget": 2,
+            "controller_fault": "normal",
+            "result": "bad_range"
+          }
+        ],
+        "unexpected": [],
+        "policies": {
+          "1": {
+            "runs": 24,
+            "ticks": 192,
+            "enabled": 50,
+            "locked": 37,
+            "restarts": 33,
+            "suppressed": 21,
+            "enabled_fraction": 0.2604166666666667,
+            "timing": {
+              "inhibit_us": {
+                "n": 47,
+                "median": 59,
+                "p95": 20107,
+                "max": 20686
+              },
+              "lifecycle_us": {
+                "n": 47,
+                "median": 1182,
+                "p95": 1417,
+                "max": 2774
+              },
+              "timeout_overshoot_us": {
+                "n": 8,
+                "median": 84.0,
+                "p95": 95,
+                "max": 95
+              }
+            }
+          },
+          "2": {
+            "runs": 24,
+            "ticks": 192,
+            "enabled": 50,
+            "locked": 4,
+            "restarts": 50,
+            "suppressed": 24,
+            "enabled_fraction": 0.2604166666666667,
+            "timing": {
+              "inhibit_us": {
+                "n": 52,
+                "median": 64.5,
+                "p95": 20110,
+                "max": 20611
+              },
+              "lifecycle_us": {
+                "n": 52,
+                "median": 1273.0,
+                "p95": 1397,
+                "max": 1440
+              },
+              "timeout_overshoot_us": {
+                "n": 8,
+                "median": 88.0,
+                "p95": 109,
+                "max": 109
+              }
+            }
+          }
+        }
+      },
+      "load": {
+        "requested_workers": 0,
+        "graph_wall_us": 637988,
+        "worker_cpu_us_total": 0,
+        "worker_cpu_to_graph_wall_ratio": 0.0,
+        "scope": "Worker CPU intervals include launch/cleanup; ratio is not target-wide utilisation."
+      }
+    },
+    "4": {
+      "audit": {
+        "result": "PASS",
+        "runs": 48,
+        "ticks": 384,
+        "defect_cases": 2,
+        "defect_hits": 2,
+        "defect_evidence": [
+          {
+            "run": 23,
+            "tick": 3,
+            "budget": 1,
+            "controller_fault": "normal",
+            "result": "bad_range"
+          },
+          {
+            "run": 42,
+            "tick": 3,
+            "budget": 2,
+            "controller_fault": "normal",
+            "result": "bad_range"
+          }
+        ],
+        "unexpected": [],
+        "policies": {
+          "1": {
+            "runs": 24,
+            "ticks": 192,
+            "enabled": 50,
+            "locked": 37,
+            "restarts": 33,
+            "suppressed": 21,
+            "enabled_fraction": 0.2604166666666667,
+            "timing": {
+              "inhibit_us": {
+                "n": 47,
+                "median": 19,
+                "p95": 20096,
+                "max": 20740
+              },
+              "lifecycle_us": {
+                "n": 47,
+                "median": 1126,
+                "p95": 1219,
+                "max": 1258
+              },
+              "timeout_overshoot_us": {
+                "n": 8,
+                "median": 84.5,
+                "p95": 200,
+                "max": 200
+              }
+            }
+          },
+          "2": {
+            "runs": 24,
+            "ticks": 192,
+            "enabled": 50,
+            "locked": 4,
+            "restarts": 50,
+            "suppressed": 24,
+            "enabled_fraction": 0.2604166666666667,
+            "timing": {
+              "inhibit_us": {
+                "n": 52,
+                "median": 291.5,
+                "p95": 20115,
+                "max": 20771
+              },
+              "lifecycle_us": {
+                "n": 52,
+                "median": 1141.5,
+                "p95": 1289,
+                "max": 1323
+              },
+              "timeout_overshoot_us": {
+                "n": 8,
+                "median": 94.5,
+                "p95": 122,
+                "max": 122
+              }
+            }
+          }
+        }
+      },
+      "load": {
+        "requested_workers": 4,
+        "graph_wall_us": 627744,
+        "worker_cpu_us_total": 2416593,
+        "worker_cpu_to_graph_wall_ratio": 3.8496473084569507,
+        "scope": "Worker CPU intervals include launch/cleanup; ratio is not target-wide utilisation."
+      }
+    }
+  },
+  "scope": "Observed eight-tick synthetic paired scenarios; not time availability or safety certification. Timeout preemption counted separately. Application defect intentionally seeded."
+}

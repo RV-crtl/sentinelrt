@@ -54,3 +54,19 @@ policy-test: policy-host load-host
 	set -e; for n in 0 4; do d=evidence/policy-host-v05/workers-$$n; mkdir -p $$d; ./build/load-host $$n 120 ./build/policy-host regression $$d/policy-load.json > $$d/policy.jsonl 2> $$d/policy-stderr.txt; echo 0 > $$d/policy-exit.txt; done
 	python3 tests/policy_audit.py evidence/policy-host-v05 --backend posix-socketpair
 	python3 tests/test_policy_audit.py
+
+.PHONY: integration-host integration-test
+integration-host: build/integration-host build/sentinel-service
+build/integration-host: src/integration.c src/service.h
+	mkdir -p build
+	$(CC) $(CFLAGS) src/integration.c -o $@
+build/sentinel-service: src/service.c src/service.h examples/thermal.c
+	mkdir -p build
+	$(CC) $(CFLAGS) src/service.c examples/thermal.c -o $@
+integration-test: integration-host load-host
+	mkdir -p evidence/integration-host-v06
+	cp configs/scenarios.srt6 evidence/integration-host-v06/
+	cp build/integration-host build/sentinel-service build/load-host evidence/integration-host-v06/
+	set -e; cd evidence/integration-host-v06; for n in 0 4; do d=workers-$$n; mkdir -p $$d; ./load-host $$n 120 ./integration-host regression $$d/integration-load.json > $$d/integration.jsonl 2> $$d/integration-stderr.txt; echo 0 > $$d/integration-exit.txt; done
+	python3 tests/integration_audit.py evidence/integration-host-v06 --backend posix-socketpair
+	python3 tests/test_integration.py
