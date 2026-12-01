@@ -22,4 +22,4 @@
 
 **Codelab:** https://github.com/RV-crtl/sentinelrt/blob/main/docs/CODELAB.md
 
-**Video:** supply actual publicly visible YouTube URL after recording. Do not submit until the repository has an approved detectable open-source licence and final CI is checked.
+**Video:** supply actual publicly visible YouTube URL after recording. Repository licensed Apache-2.0; check final CI before submitting.

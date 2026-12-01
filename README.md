@@ -1,6 +1,6 @@
 # SentinelRT — Reliability Engineering Studio for QNX 8.0
 
-**QNX Global Hackathon 2026 · Developer Tooling & Host Tools · v1.0 release candidate**
+**QNX Global Hackathon 2026 · Developer Tooling & Host Tools · v1.0**
 
 Design a failure sequence, execute it on QNX, verify the recovery policy independently, then replay and reproduce the observation. SentinelRT is a research-grade developer prototype for exercising two dependent, isolated service processes. It couples QNX-native synchronous IPC with explicit response deadlines, validated replies, bounded restarts and deliberate re-arming of a simulated command permission.
 
@@ -46,4 +46,4 @@ QNX-specific IPC uses the native send/reply timeout states, not a Linux emulatio
 
 Fixed two-service topology, thermal demonstration with exact 42/84-value oracle, eight ticks per custom run, fixed 20 ms per-service deadline and three healthy replies for the external-integration path. Earlier single-service contracts support additional configurability. The SDK requires recompiling a C callback, not arbitrary existing binaries. The defect is intentionally seeded; no actual vehicle, medical system, physical actuation, certification, guaranteed WCET or live target control. Interference worker count is not measured total CPU utilisation. Imported browser evidence is a display artifact; repeat the Python audit for trust. Hash comparison does not authenticate a remote target. AI-assisted engineering; human-operated QNX validation. No QNX SDK or VM image is redistributed.
 
-**Licence pending owner approval. This is a release candidate, not yet an open-source-licensed competition submission.**
+**Licensed under [Apache-2.0](LICENSE).** Owner approved release on 2 December 2026 AEDT. See [caption-led demo instructions](docs/DEMO.md). The public YouTube demonstration and Devpost submission are entrant-managed.

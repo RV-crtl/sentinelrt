@@ -1,8 +1,8 @@
 # SentinelRT — 2:40 demonstration recording script
 
-Record your own actual QNX VM and browser. Crop unrelated windows and personal details; use your own narration and no unauthorised media, logos or music. The project is not QNX-endorsed. Do not simulate footage of a successful run. Record clips and edit to under 3 minutes.
+Record your own actual QNX VM and browser. Crop unrelated windows and personal details; use English on-screen captions; no personal voice, face, music or unauthorised media, logos or trademarks. The project is not QNX-endorsed. Do not simulate footage of a successful run. Record clips and edit to under 3 minutes.
 
-| Time | Show | Narration |
+| Time | Show | Caption text / optional narration |
 |---|---|---|
 | 0:00–0:20 | Workbench, sensor/controller graph | A service may reply late, crash, or produce an invalid value. A developer needs to know whether that failure propagates, whether recovery is correct, and whether the recovery is fast enough. SentinelRT is a reliability engineering workbench for QNX 8.0. |
 | 0:20–0:45 | Scenario designer, four-run demo, export | Here I design a clean run, a seeded application defect, and two recovery policies for a stalled and crashed sensor. The exported plan executes directly on our QNX test target. |
@@ -13,3 +13,6 @@ Record your own actual QNX VM and browser. Crop unrelated windows and personal d
 | 2:25–2:40 | Final title and project URL | Across development we recorded 2,464 native QNX scenario runs. SentinelRT makes observed reliability failures reproducible and separates recovery correctness from timing acceptance. It is an experimental developer tool, not safety-certified control software. |
 
 If the fresh demo yields different timing, describe the new run accurately; the archived 153.054 ms result can be shown separately as recorded evidence. Public YouTube visibility is mandatory. Use your actual video URL on Devpost. See https://qnx.devpost.com/rules .
+
+## Silent recording option
+Capture the VM terminal region only with Windows Snipping Tool video recording (Win+Shift+R). In a fresh directory execute `uname -a` and `sh run_workbench_target.sh` with the existing verified files. Keep the actual output visible. Use the supplied Workbench walkthrough and insert 20–30 seconds of genuine target footage, removing unrelated UI and personal information. English text captions carry the explanation; no microphone or webcam needed. Export MP4 under 180 seconds and publish it as Public on YouTube. Do not represent archived evidence as a live target execution.
