@@ -1,0 +1,9 @@
+# NAME deadline_ms healthy_required restart_limit stall_ms overshoot_us decision_budget_us lifecycle_budget_us trials
+contract balanced 40 3 2 160 15000 10000 500000 10
+scenario normal normal:0 normal:0 normal:0 normal:1 normal:0 normal:1 normal:0 normal:0 normal:1 normal:0 normal:0 normal:1
+scenario stall normal:0 normal:0 normal:0 normal:1 stall:0 normal:1 normal:0 normal:0 normal:1 normal:0 normal:0 normal:1
+scenario crash normal:0 normal:0 normal:0 normal:1 crash:0 normal:1 normal:0 normal:0 normal:1 normal:0 normal:0 normal:1
+scenario stale normal:0 normal:0 normal:0 normal:1 stale:0 normal:1 normal:0 normal:0 normal:1 normal:0 normal:0 normal:1
+scenario range normal:0 normal:0 normal:0 normal:1 range:0 normal:1 normal:0 normal:0 normal:1 normal:0 normal:0 normal:1
+scenario generation normal:0 normal:0 normal:0 normal:1 generation:0 normal:1 normal:0 normal:0 normal:1 normal:0 normal:0 normal:1
+scenario restart_storm normal:0 normal:0 normal:0 normal:1 stall:0 normal:1 stall:0 normal:0 stall:1 normal:0 normal:0 normal:1

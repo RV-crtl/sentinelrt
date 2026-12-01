@@ -1,0 +1,266 @@
+{
+  "0": {
+    "regression": {
+      "load": {
+        "requested_workers": 0,
+        "graph_wall_us": 464924,
+        "worker_cpu_us_total": 0,
+        "worker_cpu_to_graph_wall_ratio": 0.0,
+        "scope": "Worker CPU intervals include launch/cleanup; ratio is not target-wide utilisation."
+      },
+      "policy": {
+        "result": "PASS",
+        "runs": 60,
+        "passed": 60,
+        "records": 480,
+        "downstream_suppressed_ticks": 30,
+        "timing": {
+          "valid_ipc_us": {
+            "n": 800,
+            "median": 28.0,
+            "p95": 91,
+            "max": 2301
+          },
+          "timeout_overshoot_us": {
+            "n": 10,
+            "median": 101.0,
+            "p95": 183,
+            "max": 183
+          },
+          "fault_to_inhibit_us": {
+            "n": 70,
+            "median": 84.5,
+            "p95": 20113,
+            "max": 20184
+          },
+          "lifecycle_us": {
+            "n": 70,
+            "median": 1161.0,
+            "p95": 1486,
+            "max": 2852
+          }
+        }
+      },
+      "trace_sha256": "b019755e4641fb0ef00e2fa7befe15989438a444e19fcf3e0e9c803200042c6e"
+    },
+    "boundary": {
+      "load": {
+        "requested_workers": 0,
+        "graph_wall_us": 5380001,
+        "worker_cpu_us_total": 0,
+        "worker_cpu_to_graph_wall_ratio": 0.0,
+        "scope": "Worker CPU intervals include launch/cleanup; ratio is not target-wide utilisation."
+      },
+      "policy": {
+        "result": "PASS",
+        "runs": 210,
+        "passed": 210,
+        "records": 1680,
+        "downstream_suppressed_ticks": 121,
+        "timing": {
+          "valid_ipc_us": {
+            "n": 3118,
+            "median": 30.0,
+            "p95": 138,
+            "max": 39302
+          },
+          "timeout_overshoot_us": {
+            "n": 121,
+            "median": 90,
+            "p95": 138,
+            "max": 935
+          },
+          "fault_to_inhibit_us": {
+            "n": 121,
+            "median": 20092,
+            "p95": 40100,
+            "max": 40572
+          },
+          "lifecycle_us": {
+            "n": 121,
+            "median": 1372,
+            "p95": 1569,
+            "max": 4568
+          }
+        }
+      },
+      "trace_sha256": "8d3c356e8e994a4840b037eacb0007ce6195f9d4be67eaad494bac9285a3e43d"
+    }
+  },
+  "2": {
+    "regression": {
+      "load": {
+        "requested_workers": 2,
+        "graph_wall_us": 433616,
+        "worker_cpu_us_total": 867613,
+        "worker_cpu_to_graph_wall_ratio": 2.00087865761411,
+        "scope": "Worker CPU intervals include launch/cleanup; ratio is not target-wide utilisation."
+      },
+      "policy": {
+        "result": "PASS",
+        "runs": 60,
+        "passed": 60,
+        "records": 480,
+        "downstream_suppressed_ticks": 30,
+        "timing": {
+          "valid_ipc_us": {
+            "n": 800,
+            "median": 23.0,
+            "p95": 62,
+            "max": 760
+          },
+          "timeout_overshoot_us": {
+            "n": 10,
+            "median": 94.0,
+            "p95": 107,
+            "max": 107
+          },
+          "fault_to_inhibit_us": {
+            "n": 70,
+            "median": 69.0,
+            "p95": 20099,
+            "max": 20108
+          },
+          "lifecycle_us": {
+            "n": 70,
+            "median": 1142.5,
+            "p95": 1351,
+            "max": 2280
+          }
+        }
+      },
+      "trace_sha256": "c2d71b2956a2e3f1b2095db5d48942fe9a15c69a622825df1afd99572450e1ae"
+    },
+    "boundary": {
+      "load": {
+        "requested_workers": 2,
+        "graph_wall_us": 5244751,
+        "worker_cpu_us_total": 10480402,
+        "worker_cpu_to_graph_wall_ratio": 1.9982649319290848,
+        "scope": "Worker CPU intervals include launch/cleanup; ratio is not target-wide utilisation."
+      },
+      "policy": {
+        "result": "PASS",
+        "runs": 210,
+        "passed": 210,
+        "records": 1680,
+        "downstream_suppressed_ticks": 120,
+        "timing": {
+          "valid_ipc_us": {
+            "n": 3120,
+            "median": 27.0,
+            "p95": 88,
+            "max": 39394
+          },
+          "timeout_overshoot_us": {
+            "n": 120,
+            "median": 86.0,
+            "p95": 114,
+            "max": 214
+          },
+          "fault_to_inhibit_us": {
+            "n": 120,
+            "median": 20083.5,
+            "p95": 40100,
+            "max": 40227
+          },
+          "lifecycle_us": {
+            "n": 120,
+            "median": 1190.5,
+            "p95": 1371,
+            "max": 3000
+          }
+        }
+      },
+      "trace_sha256": "544ae88ffade52fe75bb63eb55c23e995f97563b5abd17a1df04b3610742d16b"
+    }
+  },
+  "4": {
+    "regression": {
+      "load": {
+        "requested_workers": 4,
+        "graph_wall_us": 312778,
+        "worker_cpu_us_total": 1236584,
+        "worker_cpu_to_graph_wall_ratio": 3.9535517203895414,
+        "scope": "Worker CPU intervals include launch/cleanup; ratio is not target-wide utilisation."
+      },
+      "policy": {
+        "result": "PASS",
+        "runs": 60,
+        "passed": 60,
+        "records": 480,
+        "downstream_suppressed_ticks": 30,
+        "timing": {
+          "valid_ipc_us": {
+            "n": 800,
+            "median": 6.0,
+            "p95": 55,
+            "max": 2439
+          },
+          "timeout_overshoot_us": {
+            "n": 10,
+            "median": 92.0,
+            "p95": 104,
+            "max": 104
+          },
+          "fault_to_inhibit_us": {
+            "n": 70,
+            "median": 41.5,
+            "p95": 20097,
+            "max": 20105
+          },
+          "lifecycle_us": {
+            "n": 70,
+            "median": 87.5,
+            "p95": 1161,
+            "max": 1187
+          }
+        }
+      },
+      "trace_sha256": "ae23d5ba0ca7fdb68caad7bc42bb48366e24d455f0ef542ddc5d86d81c0d3e06"
+    },
+    "boundary": {
+      "load": {
+        "requested_workers": 4,
+        "graph_wall_us": 4876702,
+        "worker_cpu_us_total": 19375416,
+        "worker_cpu_to_graph_wall_ratio": 3.973057201362724,
+        "scope": "Worker CPU intervals include launch/cleanup; ratio is not target-wide utilisation."
+      },
+      "policy": {
+        "result": "PASS",
+        "runs": 210,
+        "passed": 210,
+        "records": 1680,
+        "downstream_suppressed_ticks": 120,
+        "timing": {
+          "valid_ipc_us": {
+            "n": 3120,
+            "median": 5.0,
+            "p95": 61,
+            "max": 39473
+          },
+          "timeout_overshoot_us": {
+            "n": 120,
+            "median": 87.0,
+            "p95": 129,
+            "max": 157
+          },
+          "fault_to_inhibit_us": {
+            "n": 120,
+            "median": 20085.0,
+            "p95": 40115,
+            "max": 40154
+          },
+          "lifecycle_us": {
+            "n": 120,
+            "median": 1148.0,
+            "p95": 1229,
+            "max": 2845
+          }
+        }
+      },
+      "trace_sha256": "856725a08225db6d7171170494c38d53a6a685391bf0abeefdf5814bdcd26f50"
+    }
+  }
+}

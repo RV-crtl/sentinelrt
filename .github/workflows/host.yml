@@ -1,0 +1,24 @@
+name: SentinelRT host and native-evidence audit
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  host:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: make test graph-test load-test
+      - name: Recheck supplied native evidence and generate Studio
+        run: |
+          python3 -m zipfile -e evidence/native-v03.zip evidence
+          python3 studio/build.py --load-host evidence/load-host-v04
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sentinelrt-verification
+          path: |
+            evidence/*summary.json
+            evidence/load-host-v04/
+            studio/SentinelRT_Studio.html
+          if-no-files-found: error

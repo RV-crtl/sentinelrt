@@ -1,0 +1,10 @@
+build/
+__pycache__/
+*.pyc
+studio/SentinelRT_Studio.html
+evidence/*-host.jsonl
+evidence/*-host-summary.json
+evidence/*-host-report.html
+evidence/load-host-v04/
+evidence/qnx-run-v03/
+evidence/qnx-load-v04/

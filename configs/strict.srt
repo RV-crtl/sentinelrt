@@ -1,0 +1,5 @@
+# NAME deadline_ms healthy_required restart_limit stall_ms overshoot_us decision_budget_us lifecycle_budget_us trials
+contract strict 20 4 0 100 15000 10000 500000 10
+scenario no_restart normal:1 normal:1 normal:1 normal:1 stall:1 normal:1 normal:1 normal:1 normal:1
+scenario explicit_arm normal:0 normal:0 normal:0 normal:0 normal:0 normal:1 normal:0 normal:0
+scenario first_fault crash:1 normal:1 normal:1 normal:1 normal:1
