@@ -1,0 +1,32 @@
+name: SentinelRT workbench
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 workbench/recheck_public.py
+      - run: make integration-host load-host
+      - name: Run custom plan on Linux
+        run: |
+          mkdir -p /tmp/srt-demo
+          cp build/integration-host build/sentinel-service build/load-host /tmp/srt-demo/
+          cp configs/workbench-demo.srt6 /tmp/srt-demo/scenarios.srt6
+          cd /tmp/srt-demo
+          for n in 0 4; do
+            d=workers-$n
+            mkdir "$d"
+            ./load-host "$n" 120 ./integration-host regression "$d/integration-load.json" > "$d/integration.jsonl" 2> "$d/integration-stderr.txt"
+            echo 0 > "$d/integration-exit.txt"
+          done
+      - run: python3 workbench/audit.py /tmp/srt-demo --plan configs/workbench-demo.srt6 --backend posix-socketpair --reference build --out workbench/host-demo.json
+      - run: python3 workbench/build.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sentinelrt-workbench
+          path: |
+            workbench/SentinelRT_Workbench.html
+            workbench/host-demo.json
