@@ -40,3 +40,8 @@ v0.5 introduces `src/policy.c`, `tests/policy_audit.py`, `make policy-test` and 
 ## v0.6 — External application integration (host tested)
 
 See [native instructions and developer callback guide](docs/START_NATIVE_V06.md). The separately linked `sentinel-service` uses a developer-supplied C callback and the supervisor executes two isolated service instances. Seeded paired holdout plans compare the previously selected policy with the original baseline without tuning to the new outcomes. `make integration-test` builds and audits the Linux reference path; QNX validation remains pending. The sample includes an intentionally defective simulated application branch, not an actual third-party defect. The existing Studio is unchanged.
+
+
+## v0.7 Developer Workbench
+
+Design bounded eight-tick scenarios, compare restart budgets, export QNX plans, audit returned evidence, and export single-run reproductions. Native v0.6: 96/96 trials and 4/4 seeded controller defects detected. The QNX binaries are unchanged. Build the offline HTML using `python3 workbench/build.py`. See [Workbench quick start](docs/START_NATIVE_V07.md) and [workbench CI](.github/workflows/workbench.yml). `python3 workbench/recheck_public.py` independently replays the published records. Exact native binary comparison requires the local returned evidence archive. Scope: fixed two-service thermal demo, simulated command permission, 20 ms per-service deadline, no live target control or hard real-time guarantees. Licence pending owner approval.
