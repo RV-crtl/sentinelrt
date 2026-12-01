@@ -8,7 +8,7 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - run: make test graph-test load-test
+      - run: make test graph-test load-test policy-test
       - name: Recheck supplied native evidence and generate Studio
         run: |
           python3 -m zipfile -e evidence/native-v03.zip evidence
@@ -20,5 +20,6 @@ jobs:
           path: |
             evidence/*summary.json
             evidence/load-host-v04/
+            evidence/policy-host-v05/
             studio/SentinelRT_Studio.html
           if-no-files-found: error

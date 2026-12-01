@@ -43,3 +43,14 @@ load-test: graph-host load-host
 	set -e; for n in 0 2 4; do d=evidence/load-host-v04/workers-$$n; mkdir -p $$d; for s in regression boundary; do ./build/load-host $$n 120 ./build/graph-host $$s $$d/$$s-load.json > $$d/$$s.jsonl 2> $$d/$$s-stderr.txt; echo 0 > $$d/$$s-exit.txt; done; done
 	python3 tests/test_load_audit.py
 	PYTHONPATH=tests python3 -c 'import json,pathlib; from load_audit import audit_level; p=pathlib.Path("evidence/load-host-v04"); r={n:audit_level(p/f"workers-{n}",n,"posix-socketpair") for n in (0,2,4)}; (p/"load-summary.json").write_text(json.dumps(r,indent=2)+"\n"); print({n:{s:v["audit"]["result"] for s,v in a.items()} for n,a in r.items()}); raise SystemExit(any(v["audit"]["result"]!="PASS" for a in r.values() for v in a.values()))'
+
+.PHONY: policy-host policy-test
+policy-host: build/policy-host
+build/policy-host: src/policy.c
+	mkdir -p build
+	$(CC) $(CFLAGS) $< -o $@
+policy-test: policy-host load-host
+	mkdir -p evidence/policy-host-v05
+	set -e; for n in 0 4; do d=evidence/policy-host-v05/workers-$$n; mkdir -p $$d; ./build/load-host $$n 120 ./build/policy-host regression $$d/policy-load.json > $$d/policy.jsonl 2> $$d/policy-stderr.txt; echo 0 > $$d/policy-exit.txt; done
+	python3 tests/policy_audit.py evidence/policy-host-v05 --backend posix-socketpair
+	python3 tests/test_policy_audit.py

@@ -20,7 +20,8 @@ def expected(suite):
  if suite=='boundary':return [('delay_sweep',t,d,x,CASES['sensor_stall']) for d in (10,20,40) for x in (d//2,d-2,d-1,d,d+1,d+2,d*2) for t in range(10)]
  raise ValueError('Unknown suite')
 def stats(a):return {'n':len(a),'median':statistics.median(a),'p95':sorted(a)[(95*len(a)+99)//100-1],'max':max(a)} if a else {'n':0,'median':None,'p95':None,'max':None}
-def audit(rows,suite,backend):
+def audit(rows,suite,backend,*,healthy=3,budget=1):
+ require(type(healthy) is int and 1<=healthy<=8 and type(budget) is int and 0<=budget<=8,"invalid policy")
  exp=expected(suite);require(len(rows)==len(exp)*8,'wrong record count');fail=[]; runs=0; skips=0; locked_ticks=0; timings=collections.defaultdict(list); cells=collections.defaultdict(list)
  for idx,(name,trial,d,delay,steps) in enumerate(exp):
   streak=enabled=locked=0; gen=[1,1];prev=0;before=len(fail)
@@ -52,10 +53,10 @@ def audit(rows,suite,backend):
     if res=='timeout':
      assess(lat>=max(0,d*1000-5000),'early timeout');timings['timeout_overshoot_us'].append(max(0,lat-d*1000))
    if was_locked or bad>=0:streak=enabled=0
-   else:streak=min(3,streak+1);enabled=int(bool(enabled or (arm and streak>=3)))
+   else:streak=min(healthy,streak+1);enabled=int(bool(enabled or (arm and streak>=healthy)))
    if bad>=0:
     timings['fault_to_inhibit_us'].append(r['decision_us']-r['begin_us']);timings['lifecycle_us'].append(r['end_us']-r['decision_us'])
-    if gen[bad]<2:gen[bad]+=1;restarted=bad
+    if gen[bad]<1+budget:gen[bad]+=1;restarted=bad
     else:locked=1
    check((r['enabled'],r['streak'],r['locked'],r['sensor_generation'],r['controller_generation'],r['restarted'])==(enabled,streak,locked,*gen,restarted),'policy state mismatch')
   runs+=len(fail)==before

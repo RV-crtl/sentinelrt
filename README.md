@@ -30,3 +30,9 @@ On Linux, install GCC, Make and Python 3. Run `make test graph-test load-test`. 
 ## Scope and limitations
 
 Synthetic service behaviour, not integration with an arbitrary external application. Per-service deadlines, not end-to-end guarantees. VM timing is affected by the host. Requested worker count is offered load; measured CPU/graph-wall ratio is not global CPU utilisation. No real-world safety certification, physical actuation or safety-critical deployment. AI-assisted engineering. Licence choice is pending owner approval; the final public contest entry must adopt a detectable open-source licence. No prize outcome is promised.
+
+## v0.5 update — empirical policy selection
+
+Native v0.4: independently checked 810/810 scenario runs and 6,480 ticks, 34/34 matching supplied hashes. On the four-vCPU QNX VM, median valid regression IPC grew from 2 µs (zero workers) to 1,064 µs (four workers); median lifecycle grew from 2.407 ms to 41.830 ms. These finite observations are not OS-wide or hard real-time guarantees.
+
+v0.5 introduces `src/policy.c`, `tests/policy_audit.py`, `make policy-test` and [native execution instructions](docs/START_NATIVE_V05.md). Nine policies are tested at two load levels, 540 scenarios per condition. The policy selector rejects failed observations and ranks eligible configurations by the worst observed enabled-tick fraction and restart count. The thresholds are provisional developer-specified constraints; there is no out-of-sample validation or physical safety claim. Native v0.5 validation is pending. Earlier sections describe historical v0.4 status. The open-source licence remains pending explicit owner approval.

@@ -8,3 +8,6 @@ evidence/*-host-report.html
 evidence/load-host-v04/
 evidence/qnx-run-v03/
 evidence/qnx-load-v04/
+
+evidence/policy-host-v05/
+evidence/qnx-policy-v05/
